@@ -1,0 +1,34 @@
+# Voice Input Assistant for Linux - Dependencies
+
+# Core dependencies
+faster-whisper>=1.0.0
+openai-whisper>=20231117
+
+# Audio processing
+sounddevice>=0.5.5
+numpy>=1.26.0
+scipy>=1.12.0
+
+# Keyboard simulation & system integration
+pynput>=1.7.6
+pyperclip>=1.8.2
+python-xlib>=0.33; platform_system == "Linux"
+
+# GUI & UI (Qt6 preferred, Qt5 fallback)
+PyQt6>=6.6.0; python_version >= "3.10"
+# PySide6>=6.6.0  # Alternative to PyQt6
+
+# Configuration & utilities
+PyYAML>=6.0.1
+click>=8.1.7
+loguru>=0.7.2
+
+# Optional: CUDA support
+# torch>=2.1.0; platform_system == "Linux"
+# nvidia-ml-py>=12.535.133
+
+# Development dependencies (move to requirements-dev.txt)
+# pytest>=7.4.3
+# black>=23.12.0
+# mypy>=1.7.1
+# ruff>=0.1.8

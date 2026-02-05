@@ -1,0 +1,259 @@
+# Voice Input Assistant - Example Configuration
+# Copy this file to ~/.config/voice-input/config.yaml and modify as needed
+
+# General settings
+general:
+  # Primary language for speech recognition
+  # Options: ko (Korean), en (English), ja (Japanese), zh (Chinese), etc.
+  language: ko
+
+  # Logging level
+  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_level: INFO
+
+  # Log file location (leave empty for stdout only)
+  log_file: ~/.local/share/voice-input/logs/app.log
+
+# Audio capture settings
+audio:
+  # Sample rate in Hz (16000 recommended for Whisper)
+  sample_rate: 16000
+
+  # Number of audio channels (1 for mono, 2 for stereo)
+  # Whisper works with mono, so 1 is recommended
+  channels: 1
+
+  # Audio chunk size for processing
+  chunk_size: 1024
+
+  # Input device index (null for default device)
+  # Use `voice-input --list-devices` to see available devices
+  device_index: null
+
+  # Voice Activity Detection (VAD) threshold (0.0 - 1.0)
+  # Lower = more sensitive, Higher = less sensitive
+  vad_threshold: 0.5
+
+  # Minimum audio duration in seconds
+  min_duration: 0.5
+
+  # Maximum audio duration in seconds (0 for unlimited)
+  max_duration: 30
+
+# Speech recognition settings
+recognition:
+  # Recognition engine
+  # Options: faster-whisper (recommended), whisper
+  engine: faster-whisper
+
+  # Model size
+  # faster-whisper: tiny, base, small, medium, large-v3
+  # Trade-off: larger models = higher accuracy but slower
+  model: base
+
+  # Computation device
+  # Options: cuda (GPU), cpu
+  device: cuda
+
+  # Compute type (for faster-whisper with CUDA)
+  # Options: float16 (fastest, GPU), int8 (balanced), float32 (CPU)
+  compute_type: float16
+
+  # Beam size for decoding (higher = more accurate but slower)
+  beam_size: 5
+
+  # Enable VAD filter (removes silence)
+  vad_filter: true
+
+  # Model download directory
+  model_dir: ~/.local/share/voice-input/models
+
+  # Alternative engine settings (when switching)
+  alternative_engine:
+    enabled: true
+    engine: whisper
+    model: large-v3
+
+# Text input settings
+input:
+  # Input method
+  # Options: keyboard (simulation), clipboard, clipboard_auto (copy + paste)
+  method: keyboard
+
+  # Keyboard simulation backend
+  # Options: ydotool (Wayland/X11), xdotool (X11 only), xlib (X11 direct)
+  backend: ydotool
+
+  # Delay between keystrokes in seconds (0.01 = 10ms)
+  typing_delay: 0.01
+
+  # Automatically paste after clipboard copy
+  auto_paste: true
+
+  # Application-specific settings
+  app_settings:
+    # Example: Use clipboard for terminal emulators
+    - match: "gnome-terminal|konsole|alacritty"
+      method: clipboard_auto
+
+    # Example: Slower typing for certain apps
+    - match: "libreoffice"
+      typing_delay: 0.02
+
+# Hotkey settings
+hotkeys:
+  # Main trigger (push-to-talk)
+  # Format: modifier+modifier+key (e.g., ctrl+shift+space)
+  trigger: ctrl+shift+space
+
+  # Toggle mode (press once to start, press again to stop)
+  toggle: ctrl+shift+t
+
+  # Force stop current recording
+  stop: ctrl+shift+x
+
+  # Switch between fast and accurate modes
+  switch_model: ctrl+shift+m
+
+  # Show/hide floating widget
+  toggle_widget: ctrl+shift+w
+
+# Voice command settings
+commands:
+  # Enable voice command processing
+  enabled: true
+
+  # Command detection method
+  # Options: prefix (requires "command:" prefix), auto (always detect)
+  mode: auto
+
+  # Command prefix (only used in prefix mode)
+  prefix: "명령:"
+
+  # Custom macro file location
+  custom_file: ~/.config/voice-input/macros.yaml
+
+  # Built-in commands (can be disabled individually)
+  builtin:
+    new_line: true        # "새 줄", "new line"
+    delete: true          # "삭제", "delete"
+    undo: true            # "실행 취소", "undo"
+    redo: true            # "다시 실행", "redo"
+    copy: true            # "복사", "copy"
+    paste: true           # "붙여넣기", "paste"
+    save: true            # "저장", "save"
+
+    # Punctuation
+    period: true          # "마침표", "period"
+    comma: true           # "쉼표", "comma"
+    exclamation: true     # "느낌표", "exclamation"
+    question: true        # "물음표", "question"
+
+# Text post-processing settings
+processing:
+  # Automatically insert punctuation
+  auto_punctuation: true
+
+  # Automatically capitalize sentences
+  auto_capitalization: true
+
+  # Korean-specific spacing correction
+  korean_spacing: true
+
+  # Number formatting
+  # Options: digits (123), words (one two three), mixed (smart detection)
+  number_format: digits
+
+  # Language-specific processing
+  language_rules:
+    korean:
+      # Use spacing rules from Korean NLP library
+      enabled: true
+      # Apply honorific corrections
+      honorifics: false
+
+    english:
+      enabled: true
+      # Contract words (do not -> don't)
+      contractions: true
+
+# Streaming mode settings (real-time recognition)
+streaming:
+  # Enable streaming mode
+  enabled: false
+
+  # Chunk duration in seconds
+  chunk_duration: 0.5
+
+  # Context overlap in seconds (for continuity)
+  overlap: 0.2
+
+  # Show partial results
+  show_partial: true
+
+# History and logging
+history:
+  # Enable input history
+  enabled: true
+
+  # Maximum number of history entries
+  max_entries: 1000
+
+  # Database file location
+  database: ~/.local/share/voice-input/history.db
+
+  # Record audio files (for debugging/training)
+  save_audio: false
+
+  # Audio files directory
+  audio_dir: ~/.local/share/voice-input/recordings
+
+# User interface settings
+ui:
+  # Show system tray icon
+  tray_icon: true
+
+  # Show notifications
+  notifications: true
+
+  # Notification duration in seconds
+  notification_duration: 3
+
+  # Enable floating widget (Phase 2 feature)
+  widget_enabled: false
+
+  # Widget position
+  # Options: top-left, top-right, bottom-left, bottom-right, center
+  widget_position: top-right
+
+  # Widget opacity (0.0 - 1.0)
+  widget_opacity: 0.9
+
+# Performance and optimization
+performance:
+  # Pre-load model on startup (faster first recognition)
+  preload_model: true
+
+  # GPU memory fraction (0.0 - 1.0, null for auto)
+  gpu_memory_fraction: null
+
+  # Number of worker threads
+  num_threads: 4
+
+  # Enable performance monitoring
+  profiling: false
+
+# Advanced settings
+advanced:
+  # Enable experimental features
+  experimental_features: false
+
+  # Custom Python path for plugins
+  plugin_paths:
+    - ~/.config/voice-input/plugins
+
+  # Debug mode
+  debug: false
+
+  # Verbose output
+  verbose: false
